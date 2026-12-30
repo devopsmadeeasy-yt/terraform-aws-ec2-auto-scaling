@@ -1,0 +1,585 @@
+{
+  "series": "AWS",
+  "episode": 16,
+  "title": "EC2 Auto Scaling",
+  "platform": "youtube",
+  "width": 1920,
+  "height": 1080,
+  "scenes": [
+    {
+      "duration": 3,
+      "type": "intro"
+    },
+    {
+      "type": "hook",
+      "duration": 14,
+      "headline": "Build a reproducible EC2 fleet",
+      "narration": "Define how instances launch, how many should run, and how the group responds to demand.",
+      "filename": "",
+      "language": "",
+      "code": "",
+      "chapter": "Objective",
+      "notes": "",
+      "footer": "",
+      "concept": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "label": "Launch template",
+            "detail": "Instance configuration"
+          },
+          {
+            "label": "Auto Scaling group",
+            "detail": "Capacity and placement"
+          },
+          {
+            "label": "Scaling policy",
+            "detail": "Adjust desired size"
+          }
+        ],
+        "links": [
+          "defines",
+          "controls"
+        ]
+      }
+    },
+    {
+      "type": "explanation",
+      "duration": 15,
+      "headline": "A virtual machine is not a fleet",
+      "narration": "One instance is one failure domain. An Auto Scaling group maintains a desired number of instances and replaces unhealthy members.",
+      "filename": "",
+      "language": "",
+      "code": "",
+      "chapter": "Why a fleet",
+      "notes": "",
+      "footer": "",
+      "concept": {
+        "kind": "compare",
+        "nodes": [
+          {
+            "label": "Single EC2",
+            "detail": "One machine to manage"
+          },
+          {
+            "label": "Auto Scaling",
+            "detail": "Maintains a fleet"
+          }
+        ],
+        "links": []
+      }
+    },
+    {
+      "type": "explanation",
+      "duration": 15,
+      "headline": "One definition for new instances",
+      "narration": "A launch template records the AMI, instance type, security settings and other launch options.",
+      "filename": "",
+      "language": "",
+      "code": "",
+      "chapter": "Launch templates",
+      "notes": "",
+      "footer": "",
+      "concept": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "label": "Template",
+            "detail": "AMI and configuration"
+          },
+          {
+            "label": "New instance",
+            "detail": "Created from a version"
+          }
+        ],
+        "links": [
+          "launches"
+        ]
+      }
+    },
+    {
+      "type": "explanation",
+      "duration": 15,
+      "headline": "Templates have versions",
+      "narration": "A template update creates a new version. Existing instances do not automatically use the new configuration merely because the version changes.",
+      "filename": "",
+      "language": "",
+      "code": "",
+      "chapter": "Versioning",
+      "notes": "For existing instances, plan an instance refresh or a controlled deployment.",
+      "footer": "",
+      "concept": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "label": "Version 1",
+            "detail": "Existing instances"
+          },
+          {
+            "label": "Version 2",
+            "detail": "New launches"
+          }
+        ],
+        "links": [
+          "update"
+        ]
+      }
+    },
+    {
+      "type": "explanation",
+      "duration": 15,
+      "headline": "Minimum, desired and maximum",
+      "narration": "Minimum and maximum constrain desired capacity. Desired is the fleet size the group attempts to maintain.",
+      "filename": "",
+      "language": "",
+      "code": "",
+      "chapter": "Capacity",
+      "notes": "This is an example dev fleet, not a sizing recommendation.",
+      "footer": "",
+      "concept": {
+        "kind": "stack",
+        "nodes": [
+          {
+            "label": "Max: 4",
+            "detail": "Upper scaling limit"
+          },
+          {
+            "label": "Desired: 2",
+            "detail": "Current target"
+          },
+          {
+            "label": "Min: 2",
+            "detail": "Lower scaling limit"
+          }
+        ],
+        "links": [
+          "bounds",
+          "bounds"
+        ]
+      }
+    },
+    {
+      "type": "explanation",
+      "duration": 16,
+      "headline": "Spread across availability zones",
+      "narration": "The group launches in the configured subnets and attempts balanced placement across available zones.",
+      "filename": "",
+      "language": "",
+      "code": "",
+      "chapter": "Placement",
+      "notes": "Two instances do not guarantee coverage in all three AZs.",
+      "footer": "",
+      "concept": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "label": "ASG",
+            "detail": "One regional group"
+          },
+          {
+            "label": "AZ A / B / C",
+            "detail": "Three supplied subnets"
+          }
+        ],
+        "links": [
+          "places"
+        ]
+      }
+    },
+    {
+      "type": "explanation",
+      "duration": 15,
+      "headline": "Replace unhealthy instances",
+      "narration": "When health checks mark an instance unhealthy, the group can terminate and replace it to restore desired capacity.",
+      "filename": "",
+      "language": "",
+      "code": "",
+      "chapter": "Health",
+      "notes": "",
+      "footer": "",
+      "concept": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "label": "Unhealthy instance",
+            "detail": "Removed by ASG"
+          },
+          {
+            "label": "New instance",
+            "detail": "Launched from template"
+          }
+        ],
+        "links": [
+          "replace"
+        ]
+      }
+    },
+    {
+      "type": "explanation",
+      "duration": 16,
+      "headline": "ALB and the fleet are separate",
+      "narration": "When integrated, an ALB target group registers instances and routes traffic to healthy targets. This example focuses on the fleet only.",
+      "filename": "",
+      "language": "",
+      "code": "",
+      "chapter": "Load balancing",
+      "notes": "",
+      "footer": "",
+      "concept": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "label": "ALB",
+            "detail": "Request routing"
+          },
+          {
+            "label": "Target group",
+            "detail": "Registered instances"
+          },
+          {
+            "label": "ASG",
+            "detail": "Capacity management"
+          }
+        ],
+        "links": [
+          "forwards",
+          "contains"
+        ]
+      }
+    },
+    {
+      "type": "explanation",
+      "duration": 16,
+      "headline": "Scaling and replacement solve different problems",
+      "narration": "Health replacement restores capacity. A scaling policy adjusts desired capacity as demand changes.",
+      "filename": "",
+      "language": "",
+      "code": "",
+      "chapter": "Scaling policies",
+      "notes": "",
+      "footer": "",
+      "concept": {
+        "kind": "compare",
+        "nodes": [
+          {
+            "label": "Health check",
+            "detail": "Replace an unhealthy member"
+          },
+          {
+            "label": "Target tracking",
+            "detail": "Change group size"
+          }
+        ],
+        "links": []
+      }
+    },
+    {
+      "type": "explanation",
+      "duration": 15,
+      "headline": "Choose a meaningful metric",
+      "narration": "Average CPU utilization can be used for a CPU-bound workload. The example targets 50 percent and respects the group limits.",
+      "filename": "",
+      "language": "",
+      "code": "",
+      "chapter": "Target tracking",
+      "notes": "",
+      "footer": "",
+      "concept": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "label": "CloudWatch",
+            "detail": "Average fleet CPU"
+          },
+          {
+            "label": "Policy",
+            "detail": "Target 50%"
+          },
+          {
+            "label": "ASG",
+            "detail": "Adjust desired capacity"
+          }
+        ],
+        "links": [
+          "observes",
+          "adjusts"
+        ]
+      }
+    },
+    {
+      "type": "explanation",
+      "duration": 15,
+      "headline": "Decide who controls desired capacity",
+      "narration": "Terraform sets initial desired capacity. Auto Scaling may change it later; inspect the plan before applying changes.",
+      "filename": "",
+      "language": "",
+      "code": "",
+      "chapter": "Terraform ownership",
+      "notes": "Choose lifecycle ignore_changes only when deliberately delegating this field.",
+      "footer": "",
+      "concept": {
+        "kind": "compare",
+        "nodes": [
+          {
+            "label": "Terraform",
+            "detail": "Declared starting size"
+          },
+          {
+            "label": "Auto Scaling",
+            "detail": "Current desired capacity"
+          }
+        ],
+        "links": []
+      }
+    },
+    {
+      "type": "explanation",
+      "duration": 15,
+      "headline": "Reuse the network and security foundations",
+      "narration": "Supply existing private subnet IDs, one security group in the same VPC and an AMI for your Region and architecture.",
+      "filename": "",
+      "language": "",
+      "code": "",
+      "chapter": "Prerequisites",
+      "notes": "No public ingress or credentials are created by this recipe.",
+      "footer": "",
+      "concept": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "label": "VPC / subnets",
+            "detail": "Three AZ inputs"
+          },
+          {
+            "label": "Security group",
+            "detail": "Instance network rules"
+          },
+          {
+            "label": "AMI",
+            "detail": "Compatible image"
+          }
+        ],
+        "links": [
+          "select",
+          "match"
+        ]
+      }
+    },
+    {
+      "type": "code",
+      "duration": 13,
+      "headline": "Pin Terraform and the AWS provider",
+      "narration": "",
+      "filename": "versions.tf",
+      "language": "hcl",
+      "code": "terraform {\n  required_version = \"= 1.17.3\"\n  required_providers {\n    aws = {\n      source  = \"hashicorp/aws\"\n      version = \"6.75.0\"\n    }\n  }\n}",
+      "chapter": "Implementation",
+      "notes": "Use the same versions for the mocked plan.",
+      "footer": ""
+    },
+    {
+      "type": "code",
+      "duration": 13,
+      "headline": "Declare the required inputs",
+      "narration": "",
+      "filename": "variables.tf",
+      "language": "hcl",
+      "code": "variable \"region\" { type = string }\nvariable \"ami_id\" { type = string }\nvariable \"subnet_ids\" { type = list(string) }\nvariable \"security_group_id\" { type = string }",
+      "chapter": "Implementation",
+      "notes": "Use real IDs only in an authorized live environment.",
+      "footer": ""
+    },
+    {
+      "type": "code",
+      "duration": 10,
+      "headline": "Select the AWS Region",
+      "narration": "",
+      "filename": "provider.tf",
+      "language": "hcl",
+      "code": "provider \"aws\" {\n  region = var.region\n}",
+      "chapter": "Implementation",
+      "notes": "The mock provider does not access AWS.",
+      "footer": ""
+    },
+    {
+      "type": "code",
+      "duration": 20,
+      "headline": "Define repeatable EC2 launches",
+      "narration": "",
+      "filename": "launch-template.tf",
+      "language": "hcl",
+      "code": "resource \"aws_launch_template\" \"web\" {\n  name_prefix = \"dme-dev-web-\"\n  image_id = var.ami_id\n  instance_type = \"t3.micro\"\n  vpc_security_group_ids = [var.security_group_id]\n  metadata_options { http_tokens = \"required\" }\n  monitoring { enabled = true }\n  tags = { Environment = \"dev\" }\n}",
+      "chapter": "Launch template",
+      "notes": "Require IMDSv2; detailed monitoring improves metric granularity and may incur cost.",
+      "footer": ""
+    },
+    {
+      "type": "code",
+      "duration": 20,
+      "headline": "Define placement and capacity limits",
+      "narration": "",
+      "filename": "asg.tf",
+      "language": "hcl",
+      "code": "resource \"aws_autoscaling_group\" \"web\" {\n  name                = \"dme-dev-web\"\n  vpc_zone_identifier = var.subnet_ids\n  min_size            = 2\n  desired_capacity    = 2\n  max_size            = 4\n  launch_template {\n    id      = aws_launch_template.web.id\n    version = aws_launch_template.web.latest_version\n  }\n}",
+      "chapter": "Auto Scaling group",
+      "notes": "Pin the template to its latest Terraform-known version. Review updates before rollout.",
+      "footer": ""
+    },
+    {
+      "type": "code",
+      "duration": 15,
+      "headline": "Propagate the development tag",
+      "narration": "",
+      "filename": "tags.tf",
+      "language": "hcl",
+      "code": "resource \"aws_autoscaling_group_tag\" \"dev\" {\n  autoscaling_group_name = aws_autoscaling_group.web.name\n  tag {\n    key                 = \"Environment\"\n    value               = \"dev\"\n    propagate_at_launch = true\n  }\n}",
+      "chapter": "Auto Scaling group",
+      "notes": "Label launched instances for identification and cost allocation.",
+      "footer": ""
+    },
+    {
+      "type": "code",
+      "duration": 20,
+      "headline": "Configure CPU target tracking",
+      "narration": "",
+      "filename": "scaling.tf",
+      "language": "hcl",
+      "code": "resource \"aws_autoscaling_policy\" \"cpu\" {\n  name                   = \"dme-dev-web-cpu\"\n  autoscaling_group_name = aws_autoscaling_group.web.name\n  policy_type            = \"TargetTrackingScaling\"\n  target_tracking_configuration {\n    predefined_metric_specification {\n      predefined_metric_type = \"ASGAverageCPUUtilization\"\n    }\n    target_value = 50\n  }\n}",
+      "chapter": "Scaling policy",
+      "notes": "This policy adjusts capacity between two and four instances.",
+      "footer": ""
+    },
+    {
+      "type": "code",
+      "duration": 10,
+      "headline": "Expose the fleet identifier",
+      "narration": "",
+      "filename": "outputs.tf",
+      "language": "hcl",
+      "code": "output \"group_name\" {\n  value = aws_autoscaling_group.web.name\n}",
+      "chapter": "Outputs",
+      "notes": "Group name is useful for an authorized operations check.",
+      "footer": ""
+    },
+    {
+      "type": "code",
+      "duration": 14,
+      "headline": "Run exact mock plan assertions",
+      "narration": "",
+      "filename": "Terminal",
+      "language": "bash",
+      "code": "terraform init -backend=false\nterraform validate\nterraform test",
+      "chapter": "Offline verification",
+      "notes": "No AWS API access; assertions validate configuration only.",
+      "footer": ""
+    },
+    {
+      "type": "code",
+      "duration": 11,
+      "headline": "Expected mock test result",
+      "narration": "",
+      "filename": "Expected output",
+      "language": "text",
+      "code": "Success! 2 passed, 0 failed.",
+      "chapter": "Offline verification",
+      "notes": "Expected until actual local tests pass; no live scaling demonstrated.",
+      "footer": ""
+    },
+    {
+      "type": "explanation",
+      "duration": 16,
+      "headline": "Observe fleet health and capacity",
+      "narration": "In an authorized deployment, inspect instance health and scaling activities. Verify application readiness separately.",
+      "filename": "",
+      "language": "",
+      "code": "",
+      "chapter": "Live verification",
+      "notes": "",
+      "footer": "",
+      "concept": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "label": "ASG activity",
+            "detail": "Desired and in-service counts"
+          },
+          {
+            "label": "Instances",
+            "detail": "Health and readiness"
+          },
+          {
+            "label": "CloudWatch",
+            "detail": "Metric trend"
+          }
+        ],
+        "links": [
+          "check",
+          "correlate"
+        ]
+      }
+    },
+    {
+      "type": "explanation",
+      "duration": 15,
+      "headline": "Capacity limits are cost boundaries",
+      "narration": "Even idle instances and their EBS volumes cost money. Detailed monitoring and any ALB add cost. Review teardown of dedicated resources.",
+      "filename": "",
+      "language": "",
+      "code": "",
+      "chapter": "Cost and cleanup",
+      "notes": "Do not destroy shared VPC or security group resources.",
+      "footer": "",
+      "concept": {
+        "kind": "compare",
+        "nodes": [
+          {
+            "label": "Mock lab",
+            "detail": "No AWS charges"
+          },
+          {
+            "label": "Live fleet",
+            "detail": "EC2, EBS and monitoring"
+          }
+        ],
+        "links": []
+      }
+    },
+    {
+      "type": "explanation",
+      "duration": 14,
+      "headline": "Template, group, policy",
+      "narration": "Version instance configuration, maintain capacity across subnets and track a metric. Verify the plan before any authorized deployment.",
+      "filename": "",
+      "language": "",
+      "code": "",
+      "chapter": "Recap",
+      "notes": "",
+      "footer": "",
+      "concept": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "label": "Template",
+            "detail": "Reproducible launches"
+          },
+          {
+            "label": "Group",
+            "detail": "Bounded fleet"
+          },
+          {
+            "label": "Policy",
+            "detail": "Demand response"
+          }
+        ],
+        "links": [
+          "launches",
+          "scales"
+        ]
+      }
+    },
+    {
+      "duration": 10,
+      "type": "outro"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+Offline mock lab only. Existing private subnets and a security group must belong to
+the same VPC for real use; supply a compatible regional x86_64 AMI. The mock
+values are illustrative, not actual infrastructure IDs. No application bootstrap,
+ALB association, live scaling or traffic is tested. The configuration intentionally
+sets desired capacity: after autoscaling changes it, review Terraform plan drift;
+do not blindly apply. Discuss ignore_changes on desired_capacity only when
+capacity ownership is intentionally delegated to Auto Scaling.
+Run terraform init -backend=false, terraform validate, terraform test.
+Do not run terraform apply for this lab. Delete only the disposable lab directory.
+For authorized live work, confirm EC2/EBS/CloudWatch and optional ALB costs,
+monitoring and network prerequisites; approve an explicit plan and teardown.

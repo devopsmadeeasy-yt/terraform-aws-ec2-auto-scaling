@@ -1,0 +1,1 @@
+Exact pinned Terraform and AWS provider; terraform init -backend=false; terraform validate; terraform test; temporary isolated HOME and cleanup; never deploy AWS resources.
